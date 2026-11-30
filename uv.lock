@@ -112,15 +112,15 @@ wheels = [
 
 [[package]]
 name = "django-recurrence"
-version = "1.14"
+version = "1.15.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
     { name = "python-dateutil" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c4/90/f083ae5fae92c121ed26689c21bba68cb4651defe62bdb70200ef47ece06/django_recurrence-1.14.tar.gz", hash = "sha256:154a6221bd6667c35250d9fa89bbc4792b3f1ec5dc8dff0f5872186b6df3cf76", size = 102449, upload-time = "2025-12-19T21:30:44.915Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/27/ec/3336b2d2e47ac2b68f3d8897a6700261f2f25f6e5793f3388d825f5125e9/django_recurrence-1.15.1.tar.gz", hash = "sha256:33b7defb9e48ac47eed799eff94707a9fdd59b93be827a3eff58c99420753188", size = 150783, upload-time = "2026-11-22T19:07:51.847Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/85/08/fec7dd78259512152c75e8c64ac5ba389eef55569915b190f6b798f6ff7a/django_recurrence-1.14-py3-none-any.whl", hash = "sha256:3e7420a38c7fa2f5073598e2a4236c65a983213f30f4413618448b43514649cd", size = 135711, upload-time = "2025-12-19T21:30:43.599Z" },
+    { url = "https://files.pythonhosted.org/packages/e5/60/f3d57f918604f22b3339ea46bb0c66312d5bd914071f832745ebaa0800d5/django_recurrence-1.15.1-py3-none-any.whl", hash = "sha256:420084f9ae7537eefc28793cfd1cb51021586610b6ff0b58e531cb137defb11d", size = 136985, upload-time = "2026-11-22T19:07:50.477Z" },
 ]
 
 [[package]]
