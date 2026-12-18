@@ -14,13 +14,13 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-
 from typing import ClassVar
 
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from radioco.programmes.models import Episode, Programme
+from radioco.schedules.tracer import SlowScheduleTracer
 from radioco.schedules.wrapper import RecurrenceFieldWrapper
 
 
@@ -106,7 +106,9 @@ class Transmission:
     def at(cls, at):
         schedules = Schedule.objects.all()
         for schedule in schedules:
-            date = schedule.date_before(at)
+            with SlowScheduleTracer(schedule):
+                date = schedule.date_before(at)
+
             if date is None:
                 continue
             if at < date + schedule.runtime:
@@ -118,8 +120,9 @@ class Transmission:
             schedules = Schedule.objects.all()
 
         for schedule in schedules:
-            for date in schedule.dates_between(after, before):
-                yield cls(schedule, date)
+            with SlowScheduleTracer(schedule):
+                for date in schedule.dates_between(after, before):
+                    yield cls(schedule, date)
 
     def __init__(self, schedule, date):
         if not (schedule.date_before(date) == date):
