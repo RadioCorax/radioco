@@ -29,7 +29,7 @@ class SlowScheduleTracer:
 
         if elapsed_time > 0.5:
             logger.warning(
-                f"Slow schedule detected: slot {self._schedule.slot} / schedule {self._schedule}"
+                f"Slow schedule detected: slot {self._schedule.id} ({self._schedule.slot})"
             )
 
     def __enter__(self):
